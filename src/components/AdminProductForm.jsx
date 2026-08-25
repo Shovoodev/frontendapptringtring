@@ -14,11 +14,11 @@ export default function AdminProductForm({ initial, onSubmit, submitLabel }) {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    adminApi.get("/admin/products").catch(() => { });
+    adminApi.get("/admin/products").catch(() => {});
     fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000/api"}/categories`)
       .then((r) => r.json())
       .then(setCategories)
-      .catch(() => { });
+      .catch(() => {});
   }, []);
 
   function update(field, value) {

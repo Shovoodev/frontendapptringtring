@@ -1,14 +1,6 @@
 import { Link } from "react-router-dom";
 import { useOrderTracking } from "../context/OrderTrackingContext";
-
-const STATUS_LABELS = {
-  PENDING: "Order received — awaiting confirmation",
-  CONFIRMED: "Order confirmed",
-  PACKED: "Order packed",
-  OUT_FOR_DELIVERY: "Out for delivery",
-  DELIVERED: "Delivered",
-  CANCELLED: "Order cancelled",
-};
+import { STATUS_LABELS, statusColor } from "../lib/orderStatus";
 
 export default function OrderStatusBar() {
   const { orderId, status, live, dismissedStatus, dismissBar } = useOrderTracking();
@@ -25,7 +17,9 @@ export default function OrderStatusBar() {
           {live && !isFinal && (
             <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block shrink-0" title="Live" />
           )}
-          <span>{STATUS_LABELS[status] || status}</span>
+          <span className={`font-medium ${statusColor(status, "onDark")}`}>
+            {STATUS_LABELS[status] || status}
+          </span>
           <span className="text-cream/50 font-mono text-xs">#{orderId.slice(-6)}</span>
         </Link>
         <button

@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { api } from "../lib/api";
+import { statusColor } from "../lib/orderStatus";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 
@@ -13,7 +14,7 @@ export default function OrderSuccess() {
 
   // Initial full order details (total, items etc) via a normal fetch.
   useEffect(() => {
-    api.get(`/orders/${id}`).then(setOrder).catch(() => { });
+    api.get(`/orders/${id}`).then(setOrder).catch(() => {});
   }, [id]);
 
   // Live status updates via Server-Sent Events — no polling, no refresh needed.
@@ -48,16 +49,16 @@ export default function OrderSuccess() {
               {order.items.map((item, idx) => (
                 <li key={idx} className="flex justify-between py-2 text-sm">
                   <span>{item.name} × {item.quantity}</span>
-                  <span className="font-mono">৳{(item.price * item.quantity).toFixed(2)}</span>
+                  <span className="font-mono">${(item.price * item.quantity).toFixed(2)}</span>
                 </li>
               ))}
             </ul>
             <div className="flex justify-between font-mono border-t border-forest/10 pt-3 mb-3">
               <span>Total</span>
-              <span>৳{order.total.toFixed(2)}</span>
+              <span>${order.total.toFixed(2)}</span>
             </div>
             <div className="text-sm text-charcoal/60 flex items-center gap-2">
-              Status: {order.status}
+              Status: <span className={`font-medium ${statusColor(order.status, "onLight")}`}>{order.status}</span>
               {live && (
                 <span className="w-1.5 h-1.5 rounded-full bg-forest inline-block" title="Live" />
               )}

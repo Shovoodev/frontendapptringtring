@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import AdminLayout from "../../components/AdminLayout";
 import { adminApi } from "../../lib/adminApi";
+import { STATUS_SHORT_LABELS, statusColor } from "../../lib/orderStatus";
 
 const STATUSES = ["PENDING", "CONFIRMED", "PACKED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"];
 
@@ -44,10 +45,12 @@ export default function AdminOrders() {
                 <select
                   value={o.status}
                   onChange={(e) => updateStatus(o._id, e.target.value)}
-                  className="border border-forest/20 rounded-card px-2 py-1 text-xs"
+                  className={`border border-forest/20 rounded-card px-2 py-1 text-xs font-medium bg-white ${statusColor(o.status, "onLight")}`}
                 >
                   {STATUSES.map((s) => (
-                    <option key={s} value={s}>{s.replace(/_/g, " ")}</option>
+                    <option key={s} value={s} className="text-charcoal">
+                      {STATUS_SHORT_LABELS[s] || s}
+                    </option>
                   ))}
                 </select>
               </div>

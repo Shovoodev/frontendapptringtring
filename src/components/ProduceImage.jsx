@@ -1,5 +1,6 @@
 export default function ProduceImage({ name, src, className = "" }) {
   if (src) {
+    console.log("src", src);
     return (
       <img
         src={src}

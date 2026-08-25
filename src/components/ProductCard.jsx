@@ -4,7 +4,7 @@ import { useCart } from "../context/CartContext";
 
 export default function ProductCard({ product }) {
   const { addItem } = useCart();
-
+  console.log("product", product);
   return (
     <div className="group border border-forest/10 rounded-card bg-white/60 p-3 flex flex-col">
       <Link to={`/product/${product.slug}`} className="block mb-3">
